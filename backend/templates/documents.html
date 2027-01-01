@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="wide">
+  <h2>Upload documents</h2>
+  <p>JPG or PNG up to 2 MB each. PDF is allowed except for photo and signature.</p>
+  {% for key, label in docs %}
+  <div class="doc">
+    <div>
+      {% if key == "id_proof" %}<label>ID type<select name="id_type" required><option value="">Select</option>{% for o in ["Aadhaar", "PAN"] %}<option {{ 'selected' if id_type == o }}>{{ o }}</option>{% endfor %}</select></label>{% endif %}
+      <label>{{ label }}<input type="file" name="{{ key }}" accept="{{ 'image/jpeg,image/png' if key in ['photo', 'signature'] else 'image/jpeg,image/png,application/pdf' }}" {{ 'required' if key not in have }}></label>
+    </div>
+    <div class="preview">
+      {% if key in have and have[key].endswith(".pdf") %}<iframe src="/documents/{{ key }}" title="{{ label }}"></iframe>
+      {% elif key in have %}<img src="/documents/{{ key }}" alt="{{ label }}">
+      {% else %}No file yet{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  <button class="btn">Submit documents</button>
+</form>
+<script>
+document.querySelectorAll("input[type=file]").forEach(function (input) {
+  input.addEventListener("change", function () {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { input.value = ""; input.setCustomValidity(""); input.closest(".doc").querySelector(".preview").textContent = "File is over 2 MB"; return; }
+    const view = document.createElement(file.type === "application/pdf" ? "iframe" : "img");
+    view.src = URL.createObjectURL(file);
+    input.closest(".doc").querySelector(".preview").replaceChildren(view);
+  });
+});
+</script>
+{% endblock %}

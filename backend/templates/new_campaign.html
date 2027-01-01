@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <h2>Raise support for your fees</h2>
+  <p>1. Fill the form &rarr; 2. Upload proof &rarr; 3. Admin checks &rarr; 4. Your campaign goes live</p>
+</section>
+<form method="post" enctype="multipart/form-data" class="wide">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  {% for name, label in [("title","Campaign title"),("college","College name"),("course","Course and year"),("roll_no","Roll number")] %}
+  <label>{{ label }}<input type="text" name="{{ name }}" maxlength="{{ 40 if name == 'roll_no' else 80 }}" value="{{ request.form.get(name, '') }}" required></label>
+  {% endfor %}
+  <label>Fee type<select name="fee_type">{% for x in fees %}<option {{ 'selected' if request.form.get('fee_type') == x }}>{{ x }}</option>{% endfor %}</select></label>
+  <label>Amount needed (&#8377;)<input type="number" name="amount" min="500" max="500000" value="{{ request.form.get('amount', '') }}" required></label>
+  <label>Last date to pay<input type="date" name="deadline" value="{{ request.form.get('deadline', '') }}" required></label>
+  <label>Your story: why do you need help?<textarea name="story" rows="5" maxlength="1500" required>{{ request.form.get('story', '') }}</textarea></label>
+  {% for name, label, needed in docs %}
+  <label>{{ label }}<input type="file" name="{{ name }}" accept=".pdf,.jpg,.jpeg,.png" {{ 'required' if needed }}></label>
+  {% endfor %}
+  <label class="tick"><input type="checkbox" required> All details are true. I agree that donors will see my story and college.</label>
+  <button class="btn">Send for approval</button>
+</form>
+{% endblock %}

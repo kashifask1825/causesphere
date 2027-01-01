@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+  <h2>{{ t('Register') }}</h2>
+  <div class="choose">
+    <label><input type="radio" name="role" value="student" {% if role != "donor" %}checked{% endif %}> {{ t('Student') }}</label>
+    <label><input type="radio" name="role" value="donor" {% if role == "donor" %}checked{% endif %}> {{ t('Donor') }}</label>
+  </div>
+  <input type="text" name="name" placeholder="{{ t('Full name') }}" maxlength="80" required>
+  <input type="email" name="email" placeholder="{{ t('Email') }}" required>
+  <input type="tel" name="mobile" placeholder="{{ t('10 digit mobile number') }}" pattern="[0-9]{10}" maxlength="10" required>
+  <input type="password" name="password" placeholder="{{ t('Password') }}" minlength="8" maxlength="12" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,12}" title="{{ t('8 to 12 characters with a capital, small letter, number and symbol') }}" required>
+  <label class="show"><input type="checkbox" id="show-password"> {{ t('Show password') }}</label>
+  <p>{{ t('8 to 12 characters with a capital, small letter, number and symbol.') }}</p>
+  <fieldset data-role="student">
+    <input type="text" name="department" placeholder="{{ t('Department, e.g. Computer Science') }}" maxlength="80" required>
+    <select name="year" required><option value="">{{ t('Year of study') }}</option><option value="First year">{{ t('First year') }}</option><option value="Second year">{{ t('Second year') }}</option><option value="Third year">{{ t('Third year') }}</option><option value="Fourth year">{{ t('Fourth year') }}</option></select>
+  </fieldset>
+  <fieldset data-role="donor">
+    <select name="profession" required><option value="">{{ t('Profession') }}</option><option value="Student">{{ t('Student') }}</option><option value="Faculty">{{ t('Faculty') }}</option><option value="Alumni">{{ t('Alumni') }}</option><option value="Working professional">{{ t('Working professional') }}</option><option value="Business owner">{{ t('Business owner') }}</option><option value="Other">{{ t('Other') }}</option></select>
+    <input type="text" name="organisation" placeholder="{{ t('Company or college (optional)') }}" maxlength="80">
+  </fieldset>
+  <button class="btn">{{ t('Send OTP') }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <h2>{{ t('Welcome') }}, {{ user.name }}</h2>
+  <p>{{ t('You are logged in as') }}: {{ t(user.role|title) }}</p>
+  {% if user.role == "donor" %}<p>{{ t(user.profession or "") }} {{ user.organisation or "" }}</p>
+  {% else %}<p>{{ user.department or "" }} {{ t(user.year or "") }}</p>{% endif %}
+  {% if user.role == "student" %}<p><a class="btn" href="/application">Fill application form</a> <a href="/documents">My documents</a></p>{% endif %}
+</section>
+{% endblock %}

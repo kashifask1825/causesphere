@@ -1,29 +1,30 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CauseSphere</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <nav>
-        <b>CauseSphere</b>
-        <div>
-            <a href="/">Home</a>
-            <a href="/#about">About Us</a>
-            <a href="/login">Login</a>
-        </div>
-    </nav>
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ t('One campus.') }}<br>{{ t('Every cause counts.') }}</h1>
+    <p>{{ t('Students raise funds for real needs. Donors see where their help goes.') }}</p>
+    <a class="btn" href="/register?role=donor">{{ t('I want to donate') }}</a>
+    <a class="btn light" href="/register?role=student">{{ t('I am a student') }}</a>
+  </div>
+</section>
 
-    <section class="hero">
-        <h1>Small help, big change</h1>
-        <p>Raise funds and support social causes in your college.</p>
-        <a class="btn" href="#about">Know More</a>
-    </section>
+<section class="roles">
+  <article>
+    <h3>{{ t('For donors') }}</h3>
+    <p>{{ t('Choose a verified campaign, give what you can and follow its progress.') }}</p>
+    <a href="/login?role=donor">{{ t('Login as donor') }}</a>
+  </article>
+  <article>
+    <h3>{{ t('For students') }}</h3>
+    <p>{{ t('Start a campaign, upload proof and share it with your college.') }}</p>
+    <a href="/login?role=student">{{ t('Login as student') }}</a>
+  </article>
+  <article>
+    <h3>{{ t('Volunteer') }}</h3>
+    <p>{{ t('Give your time to drives and events run on campus.') }}</p>
+    <a href="/login?role=student">{{ t('Join as volunteer') }}</a>
+  </article>
+</section>
 
-    <section id="about">
-        <h2>About Us</h2>
-        <p>CauseSphere is a platform where students can start campaigns, donate and volunteer for social causes.</p>
-    </section>
-</body>
-</html>
+{% endblock %}

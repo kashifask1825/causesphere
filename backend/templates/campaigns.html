@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="campaigns">
+  <h2>{{ t('Sample campaigns') }}</h2>
+  <div class="grid">
+    {% for title, percent in [("Books for a classmate", 65), ("Blood donation drive", 40), ("Campus tree planting", 80)] %}
+    <article>
+      <h3>{{ t(title) }}</h3>
+      <div class="bar"><i style="width: {{ percent }}%"></i></div>
+      <p>{{ percent }}% {{ t('of goal reached') }}</p>
+      <a class="btn" href="/login?role=donor">{{ t('Donate') }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

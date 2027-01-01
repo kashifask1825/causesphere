@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <h2>Form submitted</h2>
+  <p><a href="/application/pdf" target="_blank">Open or download PDF</a> | <a href="/application">Edit form</a></p>
+  <iframe src="/application/pdf" title="Filled form" class="pdf"></iframe>
+  <p><a class="btn" href="/documents">Next: upload documents</a></p>
+</section>
+{% endblock %}

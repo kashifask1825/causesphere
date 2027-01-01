@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+{% macro text(name, label, type="text", extra="required") %}<label>{{ label }}<input type="{{ type }}" name="{{ name }}" value="{{ d.get(name, '') }}" {{ extra|safe }}></label>{% endmacro %}
+{% macro radios(name, options) %}<div class="choose">{% for o in options %}<label><input type="radio" name="{{ name }}" value="{{ o }}" {{ 'checked' if d.get(name) == o }} required> {{ o }}</label>{% endfor %}</div>{% endmacro %}
+<form method="post" class="wide">
+  <h2>Student application form</h2>
+  <p>Fill in English, as written on your identity proof.</p>
+  <p>Title</p>{{ radios("title", ["Shri", "Smt.", "Kumari"]) }}
+  {{ text("last_name", "Last name / Surname") }}{{ text("first_name", "First name") }}{{ text("middle_name", "Middle name", extra="") }}
+  <p>Gender</p>{{ radios("gender", ["Female", "Male", "Other"]) }}
+  {{ text("dob", "Date of birth", "date", 'required max="' ~ today ~ '"') }}
+  {{ text("roll", "Enrolment / Roll number") }}{{ text("college", "College name") }}{{ text("college_address", "College address") }}
+  <label>Course<select name="course" required><option value="">Select</option>{% for c in ["B.Sc. IT", "B.Sc. CS", "BCA", "B.E. / B.Tech", "B.Com", "BMS", "BA", "B.Sc.", "Diploma", "MCA", "M.Sc.", "Other"] %}<option {{ 'selected' if d.get('course') == c }}>{{ c }}</option>{% endfor %}</select></label>
+  <p>Year</p>{{ radios("year", ["I", "II", "III", "IV"]) }}
+  <p>Parent details (at least one parent)</p>
+  {{ text("father", "Father's name", extra="") }}{{ text("father_job", "Father's occupation", extra="") }}
+  {{ text("mother", "Mother's name", extra="") }}{{ text("mother_job", "Mother's occupation", extra="") }}
+  <label>Home address<textarea name="address" rows="3" required>{{ d.get("address", "") }}</textarea></label>
+  <label>State<select name="state" id="state" required><option value="">Select</option>{% for s in states %}<option {{ 'selected' if d.get('state') == s }}>{{ s }}</option>{% endfor %}</select></label>
+  <label>City<select name="city" id="city" data-saved="{{ d.get('city', '') }}" required></select></label>
+  {{ text("other_city", "City name, if you chose Other", extra="") }}
+  {{ text("pin", "PIN code", extra='pattern="[0-9]{6}" maxlength="6" required') }}
+  {{ text("phone", "Telephone number", "tel", 'pattern="[0-9]{10}" maxlength="10" required') }}
+  <p>Source of income (tick as applicable)</p>
+  <div class="choose">{% for o in ["Salary", "Business", "Agriculture", "Pension", "Other", "No income"] %}<label><input type="checkbox" name="income_source" value="{{ o }}" {{ 'checked' if o in d.get('income_source', '').split(', ') }}> {{ o }}</label>{% endfor %}</div>
+  {{ text("income", "Annual family income (Rs)", "number", 'min="0" required') }}
+  {{ text("place", "Place") }}{{ text("date", "Date", "date") }}
+  <label><input type="checkbox" required> I declare that this information is true.</label>
+  <button class="btn">Submit</button>
+</form>
+<script>
+const cities = {{ states|tojson }};
+const state = document.getElementById("state"), city = document.getElementById("city");
+function fill() {
+  city.innerHTML = '<option value="">Select</option>';
+  (cities[state.value] || []).forEach(function (name) {
+    city.add(new Option(name, name, false, name === city.dataset.saved));
+  });
+}
+state.addEventListener("change", fill);
+fill();
+</script>
+{% endblock %}

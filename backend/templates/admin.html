@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="campaigns">
+  <h2>Pending campaigns</h2>
+  <div class="grid">
+    {% for c in rows %}
+    <article>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.college }}, {{ c.course }}, roll {{ c.roll_no }}<br>{{ c.fee_type }}: &#8377;{{ c.amount }} by {{ c.deadline }}</p>
+      <p>{{ c.story }}</p>
+      {% for name, label, needed in docs if c[name] %}<p><a href="/document/{{ c.id }}/{{ name }}" target="_blank">{{ label }}</a></p>{% endfor %}
+      <form method="post" class="plain">
+        <input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="id" value="{{ c.id }}">
+        <input type="text" name="remark" placeholder="Remark (optional)">
+        <button class="btn" name="action" value="approve">Approve</button>
+        <button class="btn light" name="action" value="reject">Reject</button>
+      </form>
+    </article>
+    {% else %}<p>Nothing is waiting.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
